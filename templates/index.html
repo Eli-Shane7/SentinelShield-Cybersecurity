@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>SentinelShield Dashboard</title>
+
+<style>
+
+body{
+    background:#121212;
+    color:white;
+    font-family:Arial;
+    padding:20px;
+}
+
+h1{
+    color:#00ff99;
+}
+
+.card{
+    background:#1e1e1e;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    border:1px solid #333;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#00aa66;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>🛡 SentinelShield Dashboard</h1>
+
+<div class="card">
+    <h2>Total Attacks: {{ total_attacks }}</h2>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        {{ attack_chart | safe }}
+    </div>
+
+    <div class="card">
+        {{ severity_chart | safe }}
+    </div>
+
+</div>
+
+<div class="card">
+
+<h2>Top Attacker IPs</h2>
+
+<table>
+
+<tr>
+    <th>IP Address</th>
+    <th>Attack Count</th>
+</tr>
+
+{% for ip, count in top_attackers %}
+<tr>
+    <td>{{ ip }}</td>
+    <td>{{ count }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Recent Attack Logs</h2>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Timestamp</th>
+    <th>Source IP</th>
+    <th>Attack Type</th>
+    <th>Severity</th>
+</tr>
+
+{% for attack in attacks %}
+<tr>
+    <td>{{ attack[0] }}</td>
+    <td>{{ attack[1] }}</td>
+    <td>{{ attack[2] }}</td>
+    <td>{{ attack[3] }}</td>
+    <td>{{ attack[4] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
